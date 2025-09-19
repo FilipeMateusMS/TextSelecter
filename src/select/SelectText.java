@@ -10,6 +10,7 @@ public class SelectText
     private List<String> candidates = null;
     private List<FilterWrapper> filters = null;
     private int limit = -1;
+    private boolean isCalledSplit = false;
 
     private void validateCallFrom() throws IllegalStateException
     {
@@ -54,6 +55,7 @@ public class SelectText
             }
         }
         candidates = split;
+        isCalledSplit = true;
         return this;
     }
 
@@ -143,7 +145,7 @@ public class SelectText
     }
     public List<String> execute() {
         validateCallFrom();
-        if( filters.isEmpty() )
+        if( !isCalledSplit && filters.isEmpty() )
             throw new IllegalStateException( "Nenhuma operação foi aplicada antes de execute()." );
 
         List<String> results = new ArrayList<>(candidates);
