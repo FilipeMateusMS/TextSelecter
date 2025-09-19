@@ -1,0 +1,20 @@
+package select;
+
+class ContainsProcessor implements TextProcessor
+{
+    private final String word;
+
+    public ContainsProcessor(String word) {
+        this.word = word;
+    }
+
+    @Override
+    public boolean matches(String text) {
+        return text.contains( word );
+    }
+
+    @Override
+    public String extract(String text) {
+        return text;
+    }
+}
